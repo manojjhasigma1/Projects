@@ -125,7 +125,7 @@ Calendar API Diagnostics: {
 
 ### 8. Debug Information
 
-**Check Console Logs:**
+**Check Console Logs:** 
 - Open browser console (F12)
 - Look for detailed error messages
 - The enhanced error handling will show specific issues
