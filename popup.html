@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Toolbar To‑Do</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+<header>
+<h1>Tasks</h1>
+<div class="filters">
+<select id="filterSelect">
+<option value="all">All</option>
+<option value="active">Active</option>
+<option value="completed">Completed</option>
+<option value="calendar">Calendar</option>
+</select>
+<input id="searchInput" placeholder="Search…" />
+</div>
+</header>
+
+<section class="calendar-sync">
+<div class="sync-controls">
+<button id="calendarSyncBtn" class="sync-btn">Sync Google Calendar</button>
+<button id="calendarSignOutBtn" class="sign-out-btn" style="display: none;">Sign Out</button>
+<div id="calendarStatus" class="status"></div>
+</div>
+<div class="sync-settings" id="syncSettings" style="display: none;">
+<label>
+<input type="checkbox" id="autoSyncCheckbox" />
+Auto-sync every 30 minutes
+</label>
+<label>
+<input type="checkbox" id="includeAllDayCheckbox" checked />
+Include all-day events
+</label>
+</div>
+</section>
+
+
+<section class="create">
+<form id="taskForm">
+<input id="titleInput" placeholder="What needs doing?" required />
+<input id="dueInput" type="datetime-local" />
+<input id="categoryInput" placeholder="Category (e.g., Work)" />
+<label class="linkRow">
+<input id="linkUrlCheckbox" type="checkbox" />
+Link to current tab URL
+</label>
+<button type="submit">Add Task</button>
+</form>
+</section>
+
+
+<ul id="taskList" class="tasks"></ul>
+
+
+<!-- Plan My Day Button Section -->
+<section class="plan-button-section">
+<button id="planMyDayBtn" class="plan-btn">📅 Plan My Day</button>
+</section>
+
+<footer>
+<button id="exportBtn">Export</button>
+<input id="importFile" type="file" accept="application/json" />
+</footer>
+
+<!-- Plan My Day Section -->
+<section id="planSection" class="plan-section" style="display: none;">
+<div class="plan-header">
+<h3>Daily Plan</h3>
+<button id="copyPlanBtn" class="copy-btn">Copy</button>
+</div>
+<div id="planContent" class="plan-content"></div>
+</section>
+
+
+<template id="taskItemTpl">
+<li class="task">
+<label class="left">
+<input type="checkbox" class="completeToggle" />
+<span class="title"></span>
+</label>
+<div class="meta">
+<a class="url" target="_blank"></a>
+<span class="category"></span>
+<time class="due"></time>
+</div>
+<div class="actions">
+<button class="editBtn">Edit</button>
+<button class="deleteBtn">✕</button>
+</div>
+</li>
+</template>
+
+
+<script src="calendar-api.js"></script>
+<script src="popup.js" type="module"></script>
+</body>
+</html>

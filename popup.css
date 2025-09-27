@@ -1,0 +1,176 @@
+:root {
+    --bg: #fafbfc;
+    --card: #f1f3f4;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #22c55e;
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+    width: 360px; min-height: 480px; margin: 0; padding: 12px;
+    font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+    h1 { font-size: 18px; margin: 0; }
+    .filters { display:flex; gap:8px; }
+    #searchInput { flex:1; }
+    #create, .create form { display:flex; flex-direction:column; gap:8px; }
+    input, select, button { padding:8px; border-radius:10px; border:1px solid #d1d5db; background:#ffffff; color:var(--text); }
+    button { cursor:pointer; border:1px solid #d1d5db; }
+    button:hover { filter: brightness(1.1); }
+    .linkRow { display:flex; gap:6px; align-items:center; color:var(--muted); }
+    .tasks { list-style:none; margin: 12px 0 0; padding: 0; display:flex; flex-direction:column; gap:8px; }
+    .task { background: var(--card); border:1px solid #e5e7eb; border-radius:12px; padding:10px; display:grid; grid-template-columns: 1fr auto; gap:8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .task .left { display:flex; gap:8px; align-items:center; }
+    .task .title { font-weight:600; }
+    .task .title.completed { text-decoration: line-through; color: var(--muted); }
+    .meta { grid-column: 1 / -1; display:flex; gap:10px; flex-wrap:wrap; color:var(--muted); font-size:12px; }
+    .meta .url { color: #93c5fd; text-decoration:none; }
+    .meta .url:hover { text-decoration: underline; }
+    .meta .due.overdue { color: var(--danger); font-weight:600; }
+    .meta .due.soon { color: var(--warn); font-weight:600; }
+    .actions { display:flex; gap:6px; }
+    .deleteBtn { color: var(--danger); }
+    /* Plan My Day Button Section */
+    .plan-button-section { 
+        margin: 12px 0; 
+        display: flex; 
+        justify-content: center; 
+    }
+    .plan-btn { 
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+        color: white; 
+        border: none; 
+        padding: 12px 24px; 
+        border-radius: 12px; 
+        font-size: 14px; 
+        font-weight: 600; 
+        cursor: pointer; 
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); 
+        transition: all 0.3s ease; 
+        min-width: 140px; 
+    }
+    .plan-btn:hover { 
+        transform: translateY(-2px); 
+        box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4); 
+    }
+    .plan-btn:active { 
+        transform: translateY(0); 
+    }
+    .plan-btn:disabled { 
+        background: #9ca3af; 
+        cursor: not-allowed; 
+        transform: none; 
+        box-shadow: none; 
+    }
+    
+    footer { margin-top: 10px; display:flex; gap:8px; align-items:center; justify-content:space-between; }
+    
+    /* Calendar sync styles */
+    .calendar-sync { margin: 12px 0; padding: 12px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e5e7eb; }
+    .sync-controls { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .sync-btn, .sign-out-btn { padding: 6px 12px; border-radius: 6px; border: 1px solid #d1d5db; background: #ffffff; color: var(--text); cursor: pointer; font-size: 12px; }
+    .sync-btn:hover, .sign-out-btn:hover { background: #f3f4f6; }
+    .sync-btn.authenticated { background: #22c55e; color: white; border-color: #22c55e; }
+    .sign-out-btn { background: #ef4444; color: white; border-color: #ef4444; }
+    .status { font-size: 11px; color: var(--muted); margin-left: 8px; }
+    .status.success { color: #22c55e; }
+    .status.error { color: #ef4444; }
+    .sync-settings { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .sync-settings label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text); }
+    .sync-settings input[type="checkbox"] { margin: 0; }
+    
+    /* Calendar task styling */
+    .task.calendar-task { border-left: 3px solid #22c55e; }
+    .task.calendar-task .title::before { content: "📅 "; margin-right: 4px; }
+    .task .calendar-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .task .calendar-meta .location { color: #3b82f6; }
+    .task .calendar-meta .attendees { color: #8b5cf6; }
+    
+    /* Plan My Day section styling */
+    .plan-section { 
+        margin-top: 12px; 
+        padding: 16px; 
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); 
+        border: 1px solid #cbd5e1; 
+        border-radius: 16px; 
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1); 
+        border-left: 4px solid #667eea; 
+    }
+    .plan-header { 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        margin-bottom: 12px; 
+        padding-bottom: 8px; 
+        border-bottom: 1px solid #e2e8f0; 
+    }
+    .plan-header h3 { 
+        margin: 0; 
+        font-size: 16px; 
+        color: var(--text); 
+        font-weight: 600; 
+        display: flex; 
+        align-items: center; 
+        gap: 8px; 
+    }
+    .plan-header h3::before { 
+        content: "✨"; 
+        font-size: 14px; 
+    }
+    .copy-btn { 
+        padding: 6px 12px; 
+        font-size: 12px; 
+        background: #3b82f6; 
+        color: white; 
+        border: none; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        font-weight: 500; 
+        transition: all 0.2s ease; 
+    }
+    .copy-btn:hover { 
+        background: #2563eb; 
+        transform: translateY(-1px); 
+    }
+    .plan-content { 
+        max-height: 250px; 
+        overflow-y: auto; 
+        font-family: 'SF Mono', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; 
+        font-size: 13px; 
+        line-height: 1.5; 
+        color: var(--text); 
+        white-space: pre-wrap; 
+        background: #ffffff; 
+        padding: 12px; 
+        border-radius: 8px; 
+        border: 1px solid #e2e8f0; 
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); 
+    }
+    .plan-content::-webkit-scrollbar { 
+        width: 6px; 
+    }
+    .plan-content::-webkit-scrollbar-track { 
+        background: #f1f5f9; 
+        border-radius: 3px; 
+    }
+    .plan-content::-webkit-scrollbar-thumb { 
+        background: #cbd5e1; 
+        border-radius: 3px; 
+    }
+    .plan-content::-webkit-scrollbar-thumb:hover { 
+        background: #94a3b8; 
+    }
+    
+    /* Priority highlighting for tasks */
+    .task.priority-high { border-left: 3px solid #f59e0b; }
+    .task.overdue { border-left: 3px solid var(--danger); }
+    .task.priority-high .title::before { content: "🔥 "; margin-right: 4px; }
+    .task.overdue .title::before { content: "⚠️ "; margin-right: 4px; }
+
+    @media (min-width: 380px) {
+    body { width: 380px; }
+    }
